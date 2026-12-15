@@ -1,5 +1,7 @@
 #root {
-  margin: 0 auto;
+  /* auto margins centre the app but stop the top of the page being cut off
+     when the content is taller than the viewport */
+  margin: auto;
   text-align: center;
 }
 .Input {
