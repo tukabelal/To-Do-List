@@ -1,13 +1,38 @@
-<<<<<<< HEAD
-# React + Vite
+# To-Do List
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A task manager built with React and Vite. Add tasks, edit them inline, mark them done, filter the list, and clear finished work in one click.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-=======
-# To-Do-List
-A CRUD-based To Do List for adding, deleting, and marking completed tasks.
->>>>>>> ae96a0fce381621d59daf18350ca0f6605d28f1a
+- Add a task with the button or the Enter key. Empty input is ignored.
+- Edit a task inline and save it.
+- Mark a task done, which strikes it through.
+- Filter the list: All, Done, ToDo.
+- Delete a single task, all done tasks, or the whole list.
+- Icons from Font Awesome, layout in plain CSS.
+
+## Built with
+
+- React 19 with hooks (`useState`)
+- Vite 6
+- Font Awesome
+
+## Run it locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:5173.
+
+```bash
+npm run build     # production build into dist/
+npm run preview   # preview the build
+```
+
+## What I would do next
+
+- Keep tasks in `localStorage`, so a refresh does not wipe the list.
+- Give each task an `id` instead of using the array index, so delete and edit always hit the row you clicked.
+- Add tests with Vitest and React Testing Library.
