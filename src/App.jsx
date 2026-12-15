@@ -12,36 +12,45 @@ function App() {
   const [toDo, setToDo] = useState([]);
   const [filter, setFilter] = useState("all");
 
-  const handleEdit = (index) => {
-    const updatedToDos = toDo.map((task, i) => {
-      if (i === index) {
-        return { ...task, isEditing: true };
-      }
-      return task;
-    });
-    setToDo(updatedToDos);
-  };
-
-  const handleSave = (index, newText) => {
-    const updatedToDos = toDo.map((task, i) => {
-      if (i === index) {
-        return { ...task, text: newText, isEditing: false };
-      }
-      return task;
-    });
-    setToDo(updatedToDos);
-  };
-
-  const handleDelete = (index) => {
-    const updatedToDos = toDo.filter((_, i) => i !== index);
-    setToDo(updatedToDos);
-  };
-
-  const handleCheckboxChange = (index) => {
-    const updatedToDos = toDo.map((task, i) =>
-      i === index ? { ...task, completed: !task.completed } : task
+  const handleEdit = (id) => {
+    setToDo(
+      toDo.map((task) =>
+        task.id === id ? { ...task, isEditing: true, draft: task.text } : task
+      )
     );
-    setToDo(updatedToDos);
+  };
+
+  const handleDraftChange = (id, value) => {
+    setToDo(
+      toDo.map((task) => (task.id === id ? { ...task, draft: value } : task))
+    );
+  };
+
+  const handleSave = (id) => {
+    setToDo(
+      toDo.map((task) => {
+        if (task.id !== id) return task;
+        const draft = (task.draft ?? task.text).trim();
+        return {
+          ...task,
+          text: draft === "" ? task.text : draft,
+          draft: undefined,
+          isEditing: false,
+        };
+      })
+    );
+  };
+
+  const handleDelete = (id) => {
+    setToDo(toDo.filter((task) => task.id !== id));
+  };
+
+  const handleCheckboxChange = (id) => {
+    setToDo(
+      toDo.map((task) =>
+        task.id === id ? { ...task, completed: !task.completed } : task
+      )
+    );
   };
   const handleDeleteDone = () => {
     const updatedToDos = toDo.filter((task) => !task.completed);
@@ -75,74 +84,83 @@ function App() {
         <br />
 
         <table className="table">
-          {filteredToDo.map((task, index) => (
-            <tr key={index}>
-              <td className="task-container">
-                {task.isEditing ? (
-                  <>
-                    <input
-                      type="text"
-                      defaultValue={task.text}
-                      onBlur={(e) => handleSave(index, e.target.value)}
-                      className="inpEdit"
-                    />
-                    <button
-                      onClick={() => handleSave(index, task.text)}
-                      className="save"
-                    >
-                      Save
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <span
-                      className="task-text"
-                      style={{
-                        textDecoration: task.completed
-                          ? "line-through"
-                          : "none",
-                        color: task.completed ? "rgb(164, 115, 115)" : "initial",
-                        textDecorationColor: task.completed ? "rgb(233, 14, 14)" : "initial",
-                      }}
-                    >
-                      {task.text}
-                    </span>
-                    <div className="actions">
+          <tbody>
+            {filteredToDo.map((task) => (
+              <tr key={task.id}>
+                <td className="task-container">
+                  {task.isEditing ? (
+                    <>
                       <input
-                        type="checkbox"
-                        checked={task.completed}
-                        onChange={() => handleCheckboxChange(index)}
-                        className="checkbox"
+                        type="text"
+                        value={task.draft ?? task.text}
+                        onChange={(e) => handleDraftChange(task.id, e.target.value)}
+                        onBlur={() => handleSave(task.id)}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter") handleSave(task.id);
+                        }}
+                        className="inpEdit"
                       />
                       <button
-                        onClick={() => handleEdit(index)}
-                        className="edit"
+                        onClick={() => handleSave(task.id)}
+                        className="save"
                       >
-                        <span>
-                          <FontAwesomeIcon
-                            icon="fa-solid fa-pen"
-                            style={{ color: "#31891f" }}
-                          />
-                        </span>
+                        Save
                       </button>
-                      <button
-                        onClick={() => handleDelete(index)}
-                        className="delete"
+                    </>
+                  ) : (
+                    <>
+                      <span
+                        className="task-text"
+                        style={{
+                          textDecoration: task.completed
+                            ? "line-through"
+                            : "none",
+                          color: task.completed
+                            ? "rgb(164, 115, 115)"
+                            : "initial",
+                          textDecorationColor: task.completed
+                            ? "rgb(233, 14, 14)"
+                            : "initial",
+                        }}
                       >
-                        <span>
-                          <FontAwesomeIcon
-                            icon={faTrash}
-                            style={{ color: "rgb(205, 9, 9)" }}
-                          />
-                        </span>
-                      </button>
-                    </div>
-                  </>
-                )}
-              </td>
-              <hr style={{ border: "1px solid rgb(81, 74, 74)" }} />
-            </tr>
-          ))}
+                        {task.text}
+                      </span>
+                      <div className="actions">
+                        <input
+                          type="checkbox"
+                          checked={task.completed}
+                          onChange={() => handleCheckboxChange(task.id)}
+                          className="checkbox"
+                        />
+                        <button
+                          onClick={() => handleEdit(task.id)}
+                          className="edit"
+                        >
+                          <span>
+                            <FontAwesomeIcon
+                              icon="fa-solid fa-pen"
+                              style={{ color: "#31891f" }}
+                            />
+                          </span>
+                        </button>
+                        <button
+                          onClick={() => handleDelete(task.id)}
+                          className="delete"
+                        >
+                          <span>
+                            <FontAwesomeIcon
+                              icon={faTrash}
+                              style={{ color: "rgb(205, 9, 9)" }}
+                            />
+                          </span>
+                        </button>
+                      </div>
+                    </>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
         </table>
         <button onClick={handleDeleteDone} className="deleteD">
           Delete Done Tasks

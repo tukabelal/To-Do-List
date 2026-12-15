@@ -3,15 +3,24 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { library } from "@fortawesome/fontawesome-svg-core";
 import { faBook } from "@fortawesome/free-solid-svg-icons";
 library.add(faBook);
+
+const newId = () =>
+  typeof crypto !== "undefined" && crypto.randomUUID
+    ? crypto.randomUUID()
+    : `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+
 function Input({ setToDo, toDo }) {
   const [newToDo, setNewToDo] = useState("");
-  
+
   const handleChange = (e) => {
     setNewToDo(e.target.value);
   };
   const handleToDo = () => {
     if (newToDo.trim()) {
-      setToDo([...toDo, { text: newToDo, completed: false }]);
+      setToDo([
+        ...toDo,
+        { id: newId(), text: newToDo.trim(), completed: false },
+      ]);
       setNewToDo("");
     }
   };
