@@ -1,9 +1,26 @@
+/* Border and field colours that stay visible on both the dark and the light
+   page. Before this, the card borders were white on a white background in
+   light mode, and the text fields had no outline at all. */
+:root {
+  --card-border: rgba(255, 255, 255, 0.7);
+  --field-border: rgba(255, 255, 255, 0.35);
+  --field-bg: #ffffff;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --card-border: rgba(33, 53, 71, 0.22);
+    --field-border: rgba(33, 53, 71, 0.3);
+    --field-bg: #f7f7f8;
+  }
+}
+
 #root {
   margin: 0 auto;
   text-align: center;
 }
 .Input {
-  border: 1px solid white;
+  border: 1px solid var(--card-border);
   width: 600px;
   height: 170px;
   border-radius: 10px;
@@ -16,7 +33,8 @@
   padding: 15px;
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
-  border: none;
+  border: 1px solid var(--field-border);
+  background-color: var(--field-bg);
 }
 .add {
   position: absolute;
@@ -24,7 +42,7 @@
   margin-left: -70px;
 }
 .toDo {
-  border: 1px solid white;
+  border: 1px solid var(--card-border);
   width: 600px;
   border-radius: 10px;
   margin-bottom: 30px;
@@ -49,7 +67,9 @@
   background-color: rgb(40, 133, 133);
 }
 .checkbox {
-  margin-left: 300px;
+  /* was margin-left: 300px, which pushed long task titles onto a second line */
+  margin-left: 0;
+  flex-shrink: 0;
   width: 20px;
   height: 20px;
   cursor: pointer;
@@ -106,7 +126,8 @@
   background-color: green;
 }
 .inpEdit {
-  border: none;
+  border: 1px solid var(--field-border);
+  background-color: var(--field-bg);
   width: 200px;
   height: 15px;
   padding: 10px;
